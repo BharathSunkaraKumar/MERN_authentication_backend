@@ -9,14 +9,26 @@ const app = express();
 dotenv.config();
 app.use(express.json());
 
-const corsOptions = {
-  origin: "https://mern-authentication-frontend-olive.vercel.app", // <-- Your frontend origin
-  methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
-  credentials: true, // Allow cookies and authentication headers
-  optionsSuccessStatus: 204,
-};
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://mern-authentication-frontend-olive.vercel.app",
+];
 
-app.use(cors(corsOptions));
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+    methods: ["GET", "HEAD", "PUT", "PATCH", "POST", "DELETE"],
+  }),
+);
+// const corsOptions = {
+//   origin:  ,
+
+//   credentials: true, // Allow cookies and authentication headers
+//   optionsSuccessStatus: 204,
+// };
+
+// app.use(cors(corsOptions));
 app.use("/auth", registerRoute);
 app.use("/user", userRoutes);
 app.use("/api/products", addProduct);
